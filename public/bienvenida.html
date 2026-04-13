@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenido | Squid Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="text-align: center;">
+        <p style="font-size: 1.5rem; color: #aaa;">JUGADOR 001</p>
+        <h1>BIENVENIDO</h1>
+        <p style="margin-bottom: 40px; font-size: 1.2rem;">¿Deseas participar en el siguiente juego?</p>
+        
+        <button class="btn-sg" onclick="window.location.href='./index.html'">ENTRAR A LA TIENDA</button>
+    </div>
+
+ <div style="position: absolute; bottom: 10%; opacity: 0.2; font-size: 5rem; width: 100%; display: flex; justify-content: space-around; z-index: -1; pointer-events: none;">
+    <span>◯</span>
+    <span>△</span>
+    <span>☐</span>
+</div>
+
+<script>
+    // Efecto visual al hacer clic
+    const btn = document.querySelector('.btn-sg');
+    btn.addEventListener('click', () => {
+        btn.style.backgroundColor = "white";
+        btn.innerText = "CARGANDO JUEGO...";
+    });
+</script>
+</body>
+</html>

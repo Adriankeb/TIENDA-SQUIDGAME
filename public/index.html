@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda | Squid Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>TIENDA</h1>
+    
+    <div class="shop-container">
+      <div class="card">
+         <h3>TARJETA POWER</h3>
+         <button class="btn-sg" onclick="comprar('tarjeta_power')">ADQUIRIR</button>
+     </div>
+
+        <div class="card">
+            <h3>MÁSCARA GUARDIA</h3>
+            <button class="btn-sg" onclick="comprar('mascara_guardia')">ADQUIRIR</button>
+        </div>
+        
+        <div class="card">
+            <h3>MÁSCARA MILLONARIO</h3>
+            <button class="btn-sg" onclick="comprar('mascara_millonario')">ADQUIRIR</button>
+        </div>
+    </div>
+
+    <script>
+        const userId = "usuario1";
+        const API_URL = "http://localhost:3000";
+
+        function comprar(item) {
+            fetch(`${API_URL}/comprar`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: userId, item: item })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert("Decisión tomada: " + data.message);
+            });
+        }
+    </script>
+</body>
+</html>
